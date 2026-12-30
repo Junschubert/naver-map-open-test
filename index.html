@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>네이버 지도 열기 시험</title>
+<style>
+  body { font: 18px/1.5 system-ui, sans-serif; max-width: 28rem; margin: 0 auto; padding: 24px 20px; color: #111; background: #fff; }
+  h1 { font-size: 22px; }
+  a { display: block; margin: 16px 0; padding: 16px; border-radius: 12px; background: #0b6b35; color: #fff; text-align: center; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>네이버 지도 열기 시험</h1>
+<p id="mode"></p>
+<a id="scheme">2번: nmap:// 버튼</a>
+<a id="web">3번: map.naver.com 링크</a>
+<script>
+  const query = encodeURIComponent('대림창고 성수');
+  const appname = encodeURIComponent(location.origin + location.pathname);
+  const nmap = `nmap://search?query=${query}&appname=${appname}`;
+  const auto = new URLSearchParams(location.search).has('auto');
+
+  document.getElementById('scheme').href = nmap;
+  document.getElementById('web').href = `https://map.naver.com/p/search/${query}`;
+  document.getElementById('mode').textContent = auto
+    ? '1번: 자동 실행을 시도했어요. 지도 앱이 안 열렸다면 1번은 실패예요.'
+    : '아래 버튼을 하나씩 눌러보세요.';
+
+  if (auto) addEventListener('load', () => { location.href = nmap; });
+</script>
+</body>
+</html>
