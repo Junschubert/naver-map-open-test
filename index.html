@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>네이버 지도 열기 시험</title>
+<title>가게 화면 바로 열기 시험</title>
 <style>
   body { font: 18px/1.5 system-ui, sans-serif; max-width: 28rem; margin: 0 auto; padding: 24px 20px; color: #111; background: #fff; }
   h1 { font-size: 22px; }
@@ -12,23 +12,20 @@
 </style>
 </head>
 <body>
-<h1>네이버 지도 열기 시험</h1>
-<p id="mode"></p>
-<a id="scheme">2번: nmap:// 버튼</a>
-<a id="web">3번: map.naver.com 링크</a>
+<h1>가게 화면 바로 열기 시험</h1>
+<p>하나씩 눌러 가게 상세 화면과 저장(별)이 바로 나오는지 보세요.</p>
+<a id="name">A: 정확한 가게 이름</a>
+<a id="address">B: 가게 이름 + 도로명 주소</a>
+<a id="pin">C: 좌표에 핀 찍기</a>
 <script>
-  const query = encodeURIComponent('대림창고 성수');
-  const appname = encodeURIComponent(location.origin + location.pathname);
-  const nmap = `nmap://search?query=${query}&appname=${appname}`;
-  const auto = new URLSearchParams(location.search).has('auto');
+  const name = '성수동대림창고갤러리';
+  const nmap = (action, params) => `nmap://${action}?` + Object.entries({ ...params, appname: location.origin + location.pathname })
+    .map(([key, value]) => `${key}=${encodeURIComponent(value)}`).join('&');
 
-  document.getElementById('scheme').href = nmap;
-  document.getElementById('web').href = `https://map.naver.com/p/search/${query}`;
-  document.getElementById('mode').textContent = auto
-    ? '1번: 자동 실행을 시도했어요. 지도 앱이 안 열렸다면 1번은 실패예요.'
-    : '아래 버튼을 하나씩 눌러보세요.';
-
-  if (auto) addEventListener('load', () => { location.href = nmap; });
+  document.getElementById('name').href = nmap('search', { query: name });
+  document.getElementById('address').href = nmap('search', { query: `${name} 서울 성동구 성수이로 78` });
+  // 좌표는 시험용 어림값. 봇에서는 네이버 지역 검색의 mapx, mapy를 쓴다.
+  document.getElementById('pin').href = nmap('place', { lat: 37.5418, lng: 127.0565, name });
 </script>
 </body>
 </html>
